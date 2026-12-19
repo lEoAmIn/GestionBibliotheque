@@ -1,3 +1,4 @@
 <Solution>
-  <Project Path="../../../../../../source/repos/StudentAbsenceManagement/GestionBibliotheque/GestionBibliotheque/GestionBibliotheque.csproj" />
+  <Project Path="GestionBibliotheque.Tests/GestionBibliotheque.Tests.csproj" />
+  <Project Path="GestionBibliotheque/GestionBibliotheque.csproj" />
 </Solution>
