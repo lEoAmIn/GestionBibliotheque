@@ -13,7 +13,7 @@ namespace GestionBibliotheque.Models
             Gestion,
             Litterature
         }
-        public enum EtatLiver {
+        public enum EtatLivre {
             Neuf,
             BonEtat,
             Use

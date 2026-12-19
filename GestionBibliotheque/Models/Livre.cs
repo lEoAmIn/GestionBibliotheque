@@ -5,14 +5,14 @@ using System.Text;
 
 namespace GestionBibliotheque.Models
 {
-    abstract class Livre
+    public abstract class Livre
     {
         private static int compteur=0;
-        private int Id { get;  } 
-        private string Titre { get; set; }
-        private string Auteur { get; set; }
+        public int Id { get; }
+        public string Titre { get; set; }
+        public string Auteur { get; set; }
         public int Annee { get; set; }
-        private Categorie Categorie { get; set; }
+        public Categorie Categorie { get; set; }
         public abstract TypeLivre Type { get; }
 
         protected Livre (string titre , string auteur, int annee ,Categorie categorie)
@@ -54,7 +54,6 @@ namespace GestionBibliotheque.Models
 
             return "";
         }
-        public abstract double CalculerSurface();
-
+        public abstract string ObtenirInformations();
     }
 }
