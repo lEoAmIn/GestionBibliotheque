@@ -19,7 +19,7 @@ namespace GestionBibliotheque.Models
             Use
 
         }
-        public enum TypeLivre
+        public enum TypeLivre   
         {
             Papier,
             Numerique
