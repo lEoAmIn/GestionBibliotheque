@@ -50,8 +50,8 @@
             dgvLivres.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvLivres.BackgroundColor = Color.White;
             dgvLivres.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvLivres.Dock = DockStyle.Fill;
-            dgvLivres.Location = new Point(0, 0);
+            dgvLivres.Dock = DockStyle.Bottom;
+            dgvLivres.Location = new Point(0, 79);
             dgvLivres.Margin = new Padding(3, 2, 3, 2);
             dgvLivres.MultiSelect = false;
             dgvLivres.Name = "dgvLivres";
@@ -59,7 +59,7 @@
             dgvLivres.RowHeadersVisible = false;
             dgvLivres.RowHeadersWidth = 51;
             dgvLivres.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvLivres.Size = new Size(947, 452);
+            dgvLivres.Size = new Size(947, 373);
             dgvLivres.TabIndex = 3;
             // 
             // flpRecherche
@@ -135,25 +135,27 @@
             // 
             // btnAjouter
             // 
-            btnAjouter.Location = new Point(98, 388);
+            btnAjouter.Location = new Point(58, 417);
             btnAjouter.Name = "btnAjouter";
             btnAjouter.Size = new Size(75, 23);
             btnAjouter.TabIndex = 7;
             btnAjouter.Text = "Ajouter";
             btnAjouter.UseVisualStyleBackColor = true;
+            btnAjouter.Click += btnAjouter_Click;
             // 
             // btnModifier
             // 
-            btnModifier.Location = new Point(288, 388);
+            btnModifier.Location = new Point(278, 417);
             btnModifier.Name = "btnModifier";
             btnModifier.Size = new Size(75, 23);
             btnModifier.TabIndex = 8;
             btnModifier.Text = "Modifier";
             btnModifier.UseVisualStyleBackColor = true;
+            btnModifier.Click += btnModifier_Click;
             // 
             // btnSupprimer
             // 
-            btnSupprimer.Location = new Point(513, 388);
+            btnSupprimer.Location = new Point(500, 417);
             btnSupprimer.Name = "btnSupprimer";
             btnSupprimer.Size = new Size(75, 23);
             btnSupprimer.TabIndex = 9;
@@ -163,7 +165,7 @@
             // 
             // btnQuitter
             // 
-            btnQuitter.Location = new Point(713, 388);
+            btnQuitter.Location = new Point(725, 417);
             btnQuitter.Name = "btnQuitter";
             btnQuitter.Size = new Size(75, 23);
             btnQuitter.TabIndex = 10;

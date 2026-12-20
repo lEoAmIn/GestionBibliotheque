@@ -114,6 +114,41 @@ namespace GestionBibliotheque.Views
                 MessageBox.Show("Veuillez sélectionner un livre.");
             }
         }
+
+        private void btnAjouter_Click(object sender, EventArgs e)
+        {
+            using FrmLivre formulaire = new FrmLivre();
+
+            if (formulaire.ShowDialog() == DialogResult.OK)
+            {
+                if (formulaire.LivreSaisi != null)
+                {
+                    controller.Ajouter(formulaire.LivreSaisi);
+                    btnActualiser_Click(sender, e);
+                }
+            }
+        }
+
+        private void btnModifier_Click(object sender, EventArgs e)
+        {
+            if (dgvLivres.CurrentRow?.DataBoundItem is not Livre livre)
+            {
+                MessageBox.Show("Veuillez sélectionner un livre.");
+                return;
+            }
+
+            using FrmLivre formulaire = new FrmLivre(livre);
+
+            if (formulaire.ShowDialog() == DialogResult.OK)
+            {
+                if (formulaire.LivreSaisi != null)
+                {
+                    controller.Modifier(formulaire.LivreSaisi);
+                    btnActualiser_Click(sender, e);
+                }
+
+            }
+        }
     }
 
 
