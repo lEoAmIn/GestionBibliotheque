@@ -1,0 +1,2 @@
+﻿SELECT * FROM dbo.Livres
+ORDER BY Id DESC ;

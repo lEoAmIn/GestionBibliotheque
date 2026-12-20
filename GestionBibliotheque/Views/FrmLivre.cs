@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Windows.Forms;
 using GestionBibliotheque.Models;
-
 namespace GestionBibliotheque.Views
 {
     public partial class FrmLivre : Form
@@ -223,5 +222,7 @@ namespace GestionBibliotheque.Views
             DialogResult = DialogResult.Cancel;
             Close();
         }
+
+        
     }
 }

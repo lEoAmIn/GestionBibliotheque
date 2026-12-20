@@ -1,80 +1,64 @@
 using GestionBibliotheque.Models;
 using System.Collections.Generic;
 using System.Linq;
-
+using GestionBibliotheque.Data;
 
 namespace GestionBibliotheque.Controllers
 {
     public class BibliothequeController
     {
-        private readonly List<Livre> catalogue;
+        private readonly LivreRepository repository;
         public BibliothequeController()
         {
-            catalogue = new();
-            Initialiser();
+            repository = new LivreRepository();
         }
-        private void Initialiser()
-        {
-            // Ajouter deux livres papier
-            catalogue.Add(new LivrePapier("Programmation C#", "Ahmed", 2024, Categorie.Informatique, 350,
-                EtatLivre.Neuf));
-            catalogue.Add(new LivrePapier("Algèbre linéaire", "Karim", 2020, Categorie.Mathematiques, 420,
-                EtatLivre.BonEtat));
-            // Ajouter deux livres numériques
-            catalogue.Add(new LivreNumerique("Introduction à Python", "Sara", 2025, Categorie.Informatique,"PDF",12.5m));
-            catalogue.Add(new LivreNumerique("Physique générale", "Ali", 2022, Categorie.Physique, "EPUB",8.5m));
-        }
+        
         public string Ajouter(Livre livre)
         {
             string result = livre.Verifier();
             if(result != "") return result;
-            if (ChercherParId(livre.Id) != null)
-                return "livre existant deja";
-            catalogue.Add(livre);
+            
+            repository.Ajouter(livre);
             return "";
         }
         public Livre? ChercherParId(int id)
         {
-            return catalogue.Find(livre => livre.Id == id);
+            return repository.ObtenirTous().Find(livre => livre.Id == id);
         }
         public string Modifier(Livre livre)
         {
-            // Vérifier les informations du livre
-            string result = livre.Verifier();
-            if (result != "") return result;
-            // Rechercher son indice avec FindIndex()
-            int index = catalogue.FindIndex(l => l.Id == livre.Id);
-            // Vérifier que le livre existe
-            if (index == -1) return " Livre introuvable";
-            // Vérifier que son type n'a pas changé
-            if (catalogue[index].Type != livre.Type)
-                return "Le type du livre ne peut pas être modifié.";
-            // Remplacer l'ancien livre
-            catalogue[index] = livre;
-            // Retourner une chaîne vide
+            string erreur = livre.Verifier();
+
+            if (erreur != "")
+                return erreur;
+
+            Livre? ancien = ChercherParId(livre.Id);
+
+            if (ancien == null)
+                return "Livre introuvable.";
+
+            if (ancien.Type != livre.Type)
+                return "Le changement du type est interdit.";
+
+            if (!repository.Modifier(livre))
+                return "Échec de la modification.";
+
             return "";
         }
         public bool Supprimer(int id)
         {
-            // Rechercher l'indice du livre
-            int indice = catalogue.FindIndex(l => l.Id == id);
-            // Vérifier son existence
-            if (indice == -1) return false;
-            // Supprimer le livre
-            catalogue.RemoveAt(indice);
-            // Retourner true
-            return true;
+            return repository.Supprimer(id);
         }
         public List<Livre> ObtenirTous()
         {
-            return new List<Livre>(catalogue);
+            return repository.ObtenirTous();
         }
         public List<Livre> Rechercher(
             string titre = "",
             Categorie? categorie = null,
             TypeLivre? type = null)
             {
-            IEnumerable<Livre> resultat = catalogue;
+            IEnumerable<Livre> resultat = repository.ObtenirTous();
 
             // Filtrer par titre s'il n'est pas vide
             if(!string.IsNullOrWhiteSpace(titre))

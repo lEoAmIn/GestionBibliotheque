@@ -115,21 +115,26 @@ namespace GestionBibliotheque.Views
             }
         }
 
-        private void btnAjouter_Click(object sender, EventArgs e)
+        private void btnAjouter_Click(object? sender, EventArgs e)
         {
-            using FrmLivre formulaire = new FrmLivre();
+            using FrmLivre frm = new FrmLivre();
 
-            if (formulaire.ShowDialog() == DialogResult.OK)
+            if (frm.ShowDialog() == DialogResult.OK &&
+                frm.LivreSaisi != null)
             {
-                if (formulaire.LivreSaisi != null)
+                string erreur = controller.Ajouter(frm.LivreSaisi);
+
+                if (erreur != "")
                 {
-                    controller.Ajouter(formulaire.LivreSaisi);
-                    btnActualiser_Click(sender, e);
+                    MessageBox.Show(erreur);
+                    return;
                 }
+
+                AfficherLivres(controller.ObtenirTous());
             }
         }
 
-        private void btnModifier_Click(object sender, EventArgs e)
+        private void btnModifier_Click(object? sender, EventArgs e)
         {
             if (dgvLivres.CurrentRow?.DataBoundItem is not Livre livre)
             {
@@ -139,14 +144,18 @@ namespace GestionBibliotheque.Views
 
             using FrmLivre formulaire = new FrmLivre(livre);
 
-            if (formulaire.ShowDialog() == DialogResult.OK)
+            if (formulaire.ShowDialog() == DialogResult.OK &&
+                formulaire.LivreSaisi != null)
             {
-                if (formulaire.LivreSaisi != null)
+                string erreur = controller.Modifier(formulaire.LivreSaisi);
+
+                if (erreur != "")
                 {
-                    controller.Modifier(formulaire.LivreSaisi);
-                    btnActualiser_Click(sender, e);
+                    MessageBox.Show(erreur);
+                    return;
                 }
 
+                AfficherLivres(controller.ObtenirTous());
             }
         }
     }

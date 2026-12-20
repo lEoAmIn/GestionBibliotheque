@@ -42,10 +42,10 @@
             label2 = new Label();
             cmbEtat = new ComboBox();
             tableLayoutPanel3 = new TableLayoutPanel();
-            numericUpDown2 = new NumericUpDown();
             label3 = new Label();
             label4 = new Label();
             cmbFormat = new ComboBox();
+            numericUpDown2 = new NumericUpDown();
             btnEnregistrer = new Button();
             btnAnnuler = new Button();
             tableLayoutPanel1.SuspendLayout();
@@ -138,11 +138,6 @@
             tableLayoutPanel3.Controls.Add(numericUpDown2, 1, 1);
             tableLayoutPanel3.Name = "tableLayoutPanel3";
             // 
-            // numericUpDown2
-            // 
-            resources.ApplyResources(numericUpDown2, "numericUpDown2");
-            numericUpDown2.Name = "numericUpDown2";
-            // 
             // label3
             // 
             resources.ApplyResources(label3, "label3");
@@ -159,11 +154,17 @@
             cmbFormat.FormattingEnabled = true;
             cmbFormat.Name = "cmbFormat";
             // 
+            // numericUpDown2
+            // 
+            resources.ApplyResources(numericUpDown2, "numericUpDown2");
+            numericUpDown2.Name = "numericUpDown2";
+            // 
             // btnEnregistrer
             // 
             resources.ApplyResources(btnEnregistrer, "btnEnregistrer");
             btnEnregistrer.Name = "btnEnregistrer";
             btnEnregistrer.UseVisualStyleBackColor = true;
+            btnEnregistrer.Click += btnEnregistrer_Click;
             // 
             // btnAnnuler
             // 
