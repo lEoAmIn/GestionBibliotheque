@@ -198,7 +198,6 @@
         private DataGridView dgvLivres;
         private FlowLayoutPanel flpRecherche;
         private ComboBox cmbType;
-        private Button button1;
         private Button btnRechercher;
         private Button btnActualiser;
 
